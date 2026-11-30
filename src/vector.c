@@ -563,7 +563,8 @@ vector_t* vector_dup(vector_t *vector){
 
 vector_t* vector_join(const vector_t *vector_1, const vector_t *vector_2){
         assert(vector_1 && vector_2 && vector_1->data_size == vector_2->data_size);
-        vector_t *vector_joint = vector_init(vector_1->data_size, vector_1->compare);
+        size_t len = vector_1->n_elements + vector_2->n_elements;
+        vector_t *vector_joint = vector_with_capacity(vector_1->data_size, vector_1->compare, len);
 
         int status = vector_append_array(vector_joint, vector_1->elements, vector_1->n_elements);
         if (status != GDS_SUCCESS){
